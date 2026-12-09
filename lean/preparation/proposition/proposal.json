@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $k\\ge 2$, the initial values and the recurrence determine a sequence $(x_n)_{n\\ge 1}$ in $\\mathbb{Z}/3\\mathbb{Z}$ by $x_1=\\cdots=x_{k-1}=0$, $x_k=1$, and $x_n=x_{n-1}+x_{n-k}^2$ for every $n\\ge k+1$.",
+      "id": "sequence-existence",
+      "lean_fragment": "∀ k : ℕ, 2 ≤ k →\n    (∃ x : ℕ → ZMod 3,\n      (∀ n : ℕ, 1 ≤ n → n < k → x n = 0) ∧\n      x k = 1 ∧\n      (∀ n : ℕ, k + 1 ≤ n → x n = x (n - 1) + x (n - k) ^ 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$x_1=\\cdots=x_{k-1}=0$, $x_k=1$, and $x_n=x_{n-1}+x_{n-k}^2$ for every $n\\ge k+1$.",
+      "id": "source-sequence-hypothesis",
+      "lean_fragment": "(∀ x : ℕ → ZMod 3,\n      (∀ n : ℕ, 1 ≤ n → n < k → x n = 0) ∧\n      x k = 1 ∧\n      (∀ n : ℕ, k + 1 ≤ n → x n = x (n - 1) + x (n - k) ^ 2) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $k\\ge 2$ with $k\\bmod 4\\in\\{0,1\\}$ and $G=\\lfloor(k-1)/4\\rfloor\\ge 1$, does the sequence from recurrence (A) have a run of zeros four apart with exactly $G$ gaps?",
+      "id": "universal-attainment-range",
+      "lean_fragment": "(k % 4 = 0 ∨ k % 4 = 1) → 0 < (k - 1) / 4 →\n      ∃ r : ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A run of zeros four apart with $g\\ge 1$ gaps starts at an integer $r\\ge k+1$.",
+      "id": "run-start-and-gap-count",
+      "lean_fragment": "∃ r : ℕ,\n        k + 1 ≤ r ∧ 1 ≤ (k - 1) / 4 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It has $x_{r+4i}=0$ for every integer $0\\le i\\le g$",
+      "id": "zero-grid",
+      "lean_fragment": "(∀ i : ℕ, i ≤ (k - 1) / 4 → x (r + 4 * i) = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$x_n\\ne 0$ at every other index strictly between $r$ and $r+4g$.",
+      "id": "nonzero-interior",
+      "lean_fragment": "(∀ n : ℕ, r < n → n < r + 4 * ((k - 1) / 4) →\n          (n - r) % 4 ≠ 0 → x n ≠ 0)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-56f7dd7a64c493b6277b2a6e9a6aea6d17658ad0",
+  "reading": {
+    "en": {
+      "contribution": "The registered question asks whether each eligible recurrence trajectory contains a run with exactly the positive number of gaps in Theorem 16's bound.",
+      "credit": "Steven Finch gives the run definition, proves the upper bound and asks about universal attainment in arXiv:2610.34300v1. TrureTuring later supplies a Lean disproof at lag 61.",
+      "motivation": "Finch proves a bound on the length of runs of zeros spaced four apart and observes that it is attained for several lags. The question asks whether all eligible lags behave this way.",
+      "statement": "For every integer $k\\ge 2$ with $k\\bmod 4\\in\\{0,1\\}$ and $G=\\lfloor(k-1)/4\\rfloor\\ge 1$, does the sequence from recurrence (A) have a run of zeros four apart with exactly $G$ gaps?",
+      "title": "Finch’s Remark 20 on attaining the bound for runs of zeros four apart"
+    },
+    "zh": {
+      "contribution": "所录命题询问递推 (A) 的每条合格轨道上，是否都有一段零项串，其间隔数恰为定理 16 给出的正上界。",
+      "credit": "Steven Finch 在 arXiv:2610.34300v1 中给出零项串的定义、证明上界并询问它能否总被达到。TrureTuring 随后给出滞后量 61 的 Lean 否证。",
+      "motivation": "Finch 证明了间距为四的零项串的间隔数上界，并在若干滞后量下观察到达到上界的实例。题目询问这一现象是否对所有符合条件的滞后量成立。",
+      "statement": "对每个满足 $k\\ge 2$、$k\\bmod 4\\in\\{0,1\\}$ 且 $G=\\lfloor(k-1)/4\\rfloor\\ge 1$ 的整数 $k$，递推 (A) 所给的数列是否都有一段间隔为四、恰有 $G$ 个间隔的零项串？",
+      "title": "Finch 评注 20 中间隔为四的零项串能否达到间隔数上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-094648-BB20-FinchZeroRunsModThree",
+  "review_scope": {
+    "boundary_cases": "The bound is zero at k = 4, where Finch's Example 18 excludes a positive-length run. A run of one gap contains two prescribed zeros. Definition 15 imposes no endpoint extension condition.",
+    "correspondence": {
+      "conclusion": "Every eligible lag has a run of zeros four apart with exactly floor((k−1)/4) gaps in the sequence from recurrence (A).",
+      "correspondence": "Recursion gives existence for every lag and strong induction gives uniqueness on positive indices. Restricting any Lean sequence to positive indices recovers the paper's sequence. Extending the paper's sequence by any value at zero gives a Lean sequence. The run predicates in the two descriptions agree pointwise by natural division and remainder.",
+      "definitions": "Recurrence (A) determines the sequence on positive indices in Z/3. A run with g gaps starts at r ≥ k+1, has zeros at r+4i for 0 ≤ i ≤ g, and has nonzero terms at all other interior indices.",
+      "hypotheses": "The sequence has lag k ≥ 2, the given initial segment, and the quadratic recurrence at every n ≥ k+1. Universal attainment applies to k congruent to zero or one modulo four with positive floor((k−1)/4).",
+      "reviewer": "site-review-NL4VpmvvZui4m6Ob48s5bTmMypafurEyHf1eXzxjrbw",
+      "scope": "The target is the positive universal-attainment assertion posed in Remark 20. Theorem 16 is the upper-bound theorem proved by Finch. Section 7 studies capture for the other two residue classes and has its own statement.",
+      "source_statement": "Steven Finch, arXiv:2610.34300v1, §6, Remark 20, p. 8, final sentence. The setup and Definition 15 are on p. 6, and the bound is stated in Theorem 16 on p. 7."
+    },
+    "dependencies": "Recurrence (A), Definition 15 and Theorem 16 supply the mathematical definitions and bound used by Remark 20. The Lean target uses Mathlib.Data.ZMod.Basic and natural arithmetic.",
+    "domains": "Natural indices represent the positive integer indices in the source with an unused index zero. Values lie in ZMod 3 and lag and run lengths have the explicit lower bounds from the source.",
+    "nonvacuity": "The recurrence depends on two strictly earlier positive indices at every n ≥ k+1. It constructs the unique positive-index sequence for every lag k ≥ 2. Admissible lags include k = 5 and k = 61.",
+    "preparer": "site-publication-56f7dd7a64c493b6277b2a6e9a6aea6d17658ad0",
+    "reviewer": "site-review-NL4VpmvvZui4m6Ob48s5bTmMypafurEyHf1eXzxjrbw",
+    "source_sha256": "ce848bac6ec4872c2cc5c0d14b0fa6764adc0f33fe771c6c174812bdcd05a5da",
+    "target_digest": "c09043869e05c1e4c9d195f6f73e4e155846efb5dbdb2be5d6dd25d40a37f477"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Steven Finch"
+    ],
+    "locator": "arXiv:2610.34300v1. §6, printed and PDF p. 8, Remark 20, final sentence. The recurrence and Definition 15 are on p. 6. Theorem 16 is stated on p. 7. 第 6 节，印刷及 PDF 第 8 页评注 20 末句。递推式和定义 15 见第 6 页，定理 16 的陈述见第 7 页。",
+    "path": "README.md",
+    "prior_credit": "Steven Finch defined runs in Definition 15, proved the upper bound in Theorem 16, and asked in Remark 20 whether the positive bound is always attained.",
+    "revision": "56f7dd7a64c493b6277b2a6e9a6aea6d17658ad0",
+    "sha256": "ce848bac6ec4872c2cc5c0d14b0fa6764adc0f33fe771c6c174812bdcd05a5da"
+  },
+  "source_digest": "ce848bac6ec4872c2cc5c0d14b0fa6764adc0f33fe771c6c174812bdcd05a5da",
+  "sources": {
+    "README.md": {
+      "sha256": "ce848bac6ec4872c2cc5c0d14b0fa6764adc0f33fe771c6c174812bdcd05a5da"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.ZMod.Basic\n\n/-- Universal attainment of the bound in Finch's Remark 20 for recurrence (A). -/\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 2 ≤ k →\n    (∃ x : ℕ → ZMod 3,\n      (∀ n : ℕ, 1 ≤ n → n < k → x n = 0) ∧\n      x k = 1 ∧\n      (∀ n : ℕ, k + 1 ≤ n → x n = x (n - 1) + x (n - k) ^ 2)) ∧\n    (∀ x : ℕ → ZMod 3,\n      (∀ n : ℕ, 1 ≤ n → n < k → x n = 0) ∧\n      x k = 1 ∧\n      (∀ n : ℕ, k + 1 ≤ n → x n = x (n - 1) + x (n - k) ^ 2) →\n      (k % 4 = 0 ∨ k % 4 = 1) → 0 < (k - 1) / 4 →\n      ∃ r : ℕ,\n        k + 1 ≤ r ∧ 1 ≤ (k - 1) / 4 ∧\n        (∀ i : ℕ, i ≤ (k - 1) / 4 → x (r + 4 * i) = 0) ∧\n        (∀ n : ℕ, r < n → n < r + 4 * ((k - 1) / 4) →\n          (n - r) % 4 ≠ 0 → x n ≠ 0))\n",
+    "state": "preparing",
+    "target_digest": "c09043869e05c1e4c9d195f6f73e4e155846efb5dbdb2be5d6dd25d40a37f477"
+  },
+  "target_id": "proposition"
+}

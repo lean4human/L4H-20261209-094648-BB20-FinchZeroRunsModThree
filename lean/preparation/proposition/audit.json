@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = k+1 the two inputs are x(k) and x(1). An arbitrary value at index zero extends a source sequence to the Lean domain without affecting any clause.",
+      "clause": "sequence-existence",
+      "conclusion": "The first conjunct makes existence explicit for every k in the Addendum's setup. Construction by recursion realizes the sequence specified in the manuscript.",
+      "definitions": "ZMod 3 supplies the paper's residue arithmetic. A function on the naturals represents the positive-index sequence by restriction.",
+      "dependencies": "The setup in §6, p. 6, supplies recurrence (A) and the three index conditions. Mathlib.Data.ZMod.Basic supplies the codomain.",
+      "hypotheses": "The initial values apply to every index from one through k−1 and to k itself. The recurrence applies from k+1 onward and squares only the term at lag k.",
+      "nonvacuity": "Both n−1 and n−k are strictly earlier positive indices whenever the rule applies. Starting with the prescribed initial segment therefore constructs a real source sequence for every k ≥ 2.",
+      "quantifiers": "Existence of a source sequence is required for each natural k at least two, independently of the residue and positive bound used for attainment.",
+      "scope_and_credit": "Steven Finch specifies this source sequence in §6. The unrestricted existence conjunct encodes his setup across the full range k ≥ 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The induction starts with x(1) through x(k), including k = 2. With n ≥ k+1, n−k is at least one, so natural subtraction agrees with index subtraction.",
+      "clause": "source-sequence-hypothesis",
+      "conclusion": "Induction gives agreement at every positive index for any two functions satisfying these equations, so the universal formulation addresses the paper's determined sequence.",
+      "definitions": "The three conjuncts encode the zero prefix, the value one at k and the quadratic update in that order. They determine all positive indices.",
+      "dependencies": "Recurrence (A) and the initial segment are printed on p. 6. The positive-index agreement follows by strong induction on the time index.",
+      "hypotheses": "All three conjuncts form one hypothesis for the same function x. The equality uses the first-lag value itself and the square of the k-lag value.",
+      "nonvacuity": "The first conjunct supplies a function satisfying these same equations for every k ≥ 2. Values at index zero cannot change any admissible run.",
+      "quantifiers": "For each k, the second conjunct quantifies over functions x into ZMod 3 and conditions the run assertion on all the source-sequence equations.",
+      "scope_and_credit": "The quantifier implements Finch's recurrence (A). The positive-index sequence remains exactly the one fixed in the Addendum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 4, the bound is zero and Example 18 excludes even a single gap. The existence of the sequence is still required there. The first eligible lag is five.",
+      "clause": "universal-attainment-range",
+      "conclusion": "Remark 20 asks for attainment at every eligible lag. The frozen proposition keeps the existential run inside the universal statement over lags.",
+      "definitions": "On natural k ≥ 2, subtraction by one is exact and natural division by four computes the floor of (k−1)/4.",
+      "dependencies": "Definition 15 on p. 6 and Theorem 16 on pp. 7–8 give the meaning of the bound invoked in the last sentence of Remark 20 on p. 8.",
+      "hypotheses": "Theorem 16 supplies the residues zero and one modulo four. Definition 15 supplies the positive gap condition, expressed here as 0 < (k−1)/4.",
+      "nonvacuity": "The guarded range includes k = 5 with one gap as the prescribed length, and k = 61 with fifteen gaps as the prescribed length.",
+      "quantifiers": "For every k in the outer quantifier and every source sequence at k, the residue and positive-bound hypotheses require an existential start r.",
+      "scope_and_credit": "Finch proved the upper bound and posed universal attainment as an open question. The fixed TrureTuring declaration supplies the later disproof of attainment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness may start exactly at k+1. The condition G ≥ 1 ensures the two endpoints are distinct, with three interior positions when G = 1.",
+      "clause": "run-start-and-gap-count",
+      "conclusion": "The remaining conjuncts describe a run with exactly G gaps on its selected interval from r to r+4G.",
+      "definitions": "The run starts at r and spans 4G index steps, so a gap count G corresponds to G+1 prescribed zero positions.",
+      "dependencies": "Finch fixes r ≥ k+1 and g ≥ 1 in Definition 15. The explanation on p. 7 permits an extension beyond either endpoint.",
+      "hypotheses": "The start meets the inclusive threshold r ≥ k+1. The positive gap count in Definition 15 is included explicitly as 1 ≤ (k−1)/4.",
+      "nonvacuity": "The positive-bound guard supplies the numerical inequality about G. Existence of a start that satisfies both zero-pattern conditions is the mathematical assertion.",
+      "quantifiers": "Each admissible sequence must have some natural start r at or after k+1. The single requested gap count is the bound computed from its lag.",
+      "scope_and_credit": "Definition 15 belongs to Finch and is used as written. The upper bound gives the length requested by Remark 20.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both i = 0 and i = G are included. With G = 1 the required zeros are exactly the two endpoints within the run.",
+      "clause": "zero-grid",
+      "conclusion": "The equation forces zero at every grid point from the start to the end. The next conjunct fixes the values' nonzero status off the grid in the interior.",
+      "definitions": "Each zero position is r plus four times its gap index, matching the grid in the first condition of Definition 15.",
+      "dependencies": "The first numbered condition in Definition 15 specifies the zeros. Remark 20 fixes the gap count at the attained bound.",
+      "hypotheses": "The bound i ≤ (k−1)/4 is imposed for the same r and the same source sequence as both other run conditions.",
+      "nonvacuity": "Positive G supplies at least two distinct grid points because successive indices differ by four.",
+      "quantifiers": "The index i ranges over all naturals through G inclusive, exactly the integers from zero through the requested gap count.",
+      "scope_and_credit": "This clause is Finch's zero-position condition for a run in recurrence (A) at the length posed in Remark 20.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoints are handled by the zero-grid conjunct. Values outside the interval are free under the run predicate, as specified on p. 7.",
+      "clause": "nonzero-interior",
+      "conclusion": "The condition rules out intervening zeros between the required positions, so each consecutive pair inside the interval has distance exactly four.",
+      "definitions": "For n in the interior, n−r is positive and exact in natural arithmetic. A residue of zero modulo four identifies precisely the internal grid positions.",
+      "dependencies": "The second numbered condition in Definition 15 imposes the internal nonzero values. The first condition accounts for all grid positions.",
+      "hypotheses": "The two strict inequalities restrict the condition to the open interval. The nonzero remainder selects the indices called every other index in the manuscript.",
+      "nonvacuity": "For G = 1 the condition applies at r+1, r+2 and r+3. For larger G it repeats over each four-step gap.",
+      "quantifiers": "Every natural index strictly between r and r+4G and off the zero grid is subject to the nonzero condition.",
+      "scope_and_credit": "Finch's run definition only constrains the chosen interval. The registered problem asks for attaining the numerical bound under that definition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bfa206950e079f652ecdb8285c12b825e2ea06b2e891d9a43dd0b0d8d305460a",
+  "repository": "lean4human/L4H-20261209-094648-BB20-FinchZeroRunsModThree",
+  "reviewer_operation": "site-review-NL4VpmvvZui4m6Ob48s5bTmMypafurEyHf1eXzxjrbw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript gives the positive universal reading of the final sentence of Remark 20. Section 6 of Finch's fixed paper supplies recurrence (A), Definition 15 and Theorem 16. The six clauses cover existence of the given sequence, the equations in the universal sequence hypothesis, the lag and positivity conditions, the run start and exact gap count, the prescribed zeros and all other interior terms. Recursion on positive indices and uniqueness by induction show that quantifying over implementations of the source sequence preserves the paper's assertion. Example 18 accounts for the zero bound at lag four, and the explanation after Definition 15 restricts a run to its specified interval. Finch's written upper bound and the fixed TrureTuring disproof of universal attainment have separate roles.",
+  "source_digest": "ce848bac6ec4872c2cc5c0d14b0fa6764adc0f33fe771c6c174812bdcd05a5da",
+  "target_id": "proposition"
+}
