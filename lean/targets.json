@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-094648-BB20-FinchZeroRunsModThree",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $k\\ge 2$ with $k\\bmod 4\\in\\{0,1\\}$ and $G=\\lfloor(k-1)/4\\rfloor\\ge 1$, does the sequence from recurrence (A) have a run of zeros four apart with exactly $G$ gaps?",
+          "title": "Finch’s Remark 20 on attaining the bound for runs of zeros four apart",
+          "value": "The upper bound follows from a single recurrence step. Its attainment tests whether that bound gives the actual maximum number of gaps over the full trajectory for each admissible lag."
+        },
+        "zh": {
+          "statement": "对每个满足 $k\\ge 2$、$k\\bmod 4\\in\\{0,1\\}$ 且 $G=\\lfloor(k-1)/4\\rfloor\\ge 1$ 的整数 $k$，递推 (A) 所给的数列是否都有一段间隔为四、恰有 $G$ 个间隔的零项串？",
+          "title": "Finch 评注 20 中间隔为四的零项串能否达到间隔数上界",
+          "value": "上界由递推中的一步推出。考察它能否达到，可以判断它是否给出了每个符合条件的滞后量在整个数列中实际能出现的最大间隔数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Steven Finch"
+        ],
+        "locator": "arXiv:2610.34300v1. §6, printed and PDF p. 8, Remark 20, final sentence. The recurrence and Definition 15 are on p. 6. Theorem 16 is stated on p. 7. 第 6 节，印刷及 PDF 第 8 页评注 20 末句。递推式和定义 15 见第 6 页，定理 16 的陈述见第 7 页。",
+        "path": "README.md",
+        "prior_credit": "Steven Finch defined runs in Definition 15, proved the upper bound in Theorem 16, and asked in Remark 20 whether the positive bound is always attained.",
+        "revision": "56f7dd7a64c493b6277b2a6e9a6aea6d17658ad0",
+        "sha256": "ce848bac6ec4872c2cc5c0d14b0fa6764adc0f33fe771c6c174812bdcd05a5da"
+      },
+      "state": "preparing",
+      "target_digest": "c09043869e05c1e4c9d195f6f73e4e155846efb5dbdb2be5d6dd25d40a37f477"
+    }
+  }
 }
