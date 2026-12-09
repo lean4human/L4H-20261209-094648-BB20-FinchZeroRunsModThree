@@ -24,6 +24,30 @@
           "value": "上界由递推中的一步推出。考察它能否达到，可以判断它是否给出了每个符合条件的滞后量在整个数列中实际能出现的最大间隔数。"
         }
       },
+      "review": {
+        "boundary_cases": "The bound is zero at k = 4, where Finch's Example 18 excludes a positive-length run. A run of one gap contains two prescribed zeros. Definition 15 imposes no endpoint extension condition.",
+        "correspondence": {
+          "conclusion": "Every eligible lag has a run of zeros four apart with exactly floor((k−1)/4) gaps in the sequence from recurrence (A).",
+          "correspondence": "Recursion gives existence for every lag and strong induction gives uniqueness on positive indices. Restricting any Lean sequence to positive indices recovers the paper's sequence. Extending the paper's sequence by any value at zero gives a Lean sequence. The run predicates in the two descriptions agree pointwise by natural division and remainder.",
+          "definitions": "Recurrence (A) determines the sequence on positive indices in Z/3. A run with g gaps starts at r ≥ k+1, has zeros at r+4i for 0 ≤ i ≤ g, and has nonzero terms at all other interior indices.",
+          "hypotheses": "The sequence has lag k ≥ 2, the given initial segment, and the quadratic recurrence at every n ≥ k+1. Universal attainment applies to k congruent to zero or one modulo four with positive floor((k−1)/4).",
+          "reviewer": "site-review-NL4VpmvvZui4m6Ob48s5bTmMypafurEyHf1eXzxjrbw",
+          "scope": "The target is the positive universal-attainment assertion posed in Remark 20. Theorem 16 is the upper-bound theorem proved by Finch. Section 7 studies capture for the other two residue classes and has its own statement.",
+          "source_statement": "Steven Finch, arXiv:2610.34300v1, §6, Remark 20, p. 8, final sentence. The setup and Definition 15 are on p. 6, and the bound is stated in Theorem 16 on p. 7."
+        },
+        "dependencies": "Recurrence (A), Definition 15 and Theorem 16 supply the mathematical definitions and bound used by Remark 20. The Lean target uses Mathlib.Data.ZMod.Basic and natural arithmetic.",
+        "domains": "Natural indices represent the positive integer indices in the source with an unused index zero. Values lie in ZMod 3 and lag and run lengths have the explicit lower bounds from the source.",
+        "evidence": {
+          "audit_sha256": "c6f6f6357f1edaa78ba99ceb571b4deff64f40d26dfa50cd82fc5d8660f21e41",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bfa206950e079f652ecdb8285c12b825e2ea06b2e891d9a43dd0b0d8d305460a"
+        },
+        "nonvacuity": "The recurrence depends on two strictly earlier positive indices at every n ≥ k+1. It constructs the unique positive-index sequence for every lag k ≥ 2. Admissible lags include k = 5 and k = 61.",
+        "preparer": "site-publication-56f7dd7a64c493b6277b2a6e9a6aea6d17658ad0",
+        "reviewer": "site-review-NL4VpmvvZui4m6Ob48s5bTmMypafurEyHf1eXzxjrbw",
+        "source_sha256": "ce848bac6ec4872c2cc5c0d14b0fa6764adc0f33fe771c6c174812bdcd05a5da",
+        "target_digest": "c09043869e05c1e4c9d195f6f73e4e155846efb5dbdb2be5d6dd25d40a37f477"
+      },
       "source": {
         "authors": [
           "Steven Finch"
@@ -34,7 +58,7 @@
         "revision": "56f7dd7a64c493b6277b2a6e9a6aea6d17658ad0",
         "sha256": "ce848bac6ec4872c2cc5c0d14b0fa6764adc0f33fe771c6c174812bdcd05a5da"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c09043869e05c1e4c9d195f6f73e4e155846efb5dbdb2be5d6dd25d40a37f477"
     }
   }
